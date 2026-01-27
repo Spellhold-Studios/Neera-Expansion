@@ -39,6 +39,7 @@ BEGIN @2                                // ~Neera Expansion~
 DESIGNATED 0 LABEL ~neera_expansion~
 GROUP @1                                // ~Neera Expansion content~
 REQUIRE_PREDICATE GAME_IS ~bgee eet~ @3 // ~You must have Baldur's Gate: Enhanced Edition installed.~
+ACTION_IF ((FILE_EXISTS ~dlc/sod-dlc.zip~) OR (FILE_EXISTS ~sod-dlc.zip~)) THEN BEGIN FAIL @14 END // ~Unmerged Siege of Dragonspear detected. You must install DLC Merger before other mods can be installed on this game.~
 
 // Appending gtimes.ids to include the timer
 APPEND ~gtimes.ids~ ~5400 LK#NEERA_TIMER~ UNLESS ~LK#NEERA_TIMER~
@@ -80,7 +81,7 @@ GROUP @1                                // ~Neera Expansion content~
 
 COPY_EXISTING ~gtimes.ids~ ~override~
 	REPLACE_TEXTUALLY ~5400 LK#NEERA_TIMER~ ~3600 LK#NEERA_TIMER~
-  
+
 BEGIN @8                                // ~1.5 hours (default)~
 DESIGNATED 4 LABEL ~neera_expansion_talks_5400~
 REQUIRE_COMPONENT ~neera.tp2~ ~0~ @10   // ~You need the Neera Expansion installed!~
@@ -95,7 +96,7 @@ GROUP @1                                // ~Neera Expansion content~
 
 COPY_EXISTING ~gtimes.ids~ ~override~
 	REPLACE_TEXTUALLY ~5400 LK#NEERA_TIMER~ ~7200 LK#NEERA_TIMER~
-  
+
 
 /* ========================= *
  *    Game romance tweaks    *
