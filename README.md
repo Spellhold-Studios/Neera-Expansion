@@ -43,7 +43,7 @@
 
 <img style="float: left;" src="neera/readme/images/neeral.jpg"> This mod adds a series of dialogues to the lovely elven wild mage Neera, to help flesh her out and give the game a little more content for those who've played through it a half-million times. For the romantically inclined, it also adds several flirts that you can initiate if you force-talk her.
 
-The first talk should begin an hour and a half after you recruit her, and from there on in, talks are spaced at 1.5 hours.
+The first talk uses the interval you select at installation (90 minutes by default). Some later talks also require a rest or story progress.
 
 If you haven't talked in a while, try sleeping at an inn or outdoors.
 
@@ -250,6 +250,15 @@ If you wish to translate the mod, have a suggestion, or should encounter any bug
 
 
 ## <a name="versions" id="versions"></a>Version History
+
+#### Version v1.3.2 &nbsp;(Unreleased)
+
+- The first conversation now uses the selected talk interval.
+- Asking Neera to talk later now postpones the first conversation for the selected interval.
+- The final conversation now waits for the regular interval after the previous talk.
+- The main component now detects unmerged Siege of Dragonspear installations and prompts you to install DLC Merger. Thanks to GraionDilach for this fix.
+
+##
 
 #### Version v1.3.1 &nbsp;(April 5, 2023)
 
