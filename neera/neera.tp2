@@ -19,6 +19,14 @@ ALWAYS
 		INCLUDE ~%MOD_FOLDER%/lib/eet_cpmvars.tpa~
 		OUTER_SET strref_add = 200000
 	END
+	// Dialogue actions retain the IDS symbol, but the initial BCS timer is compiled to seconds.
+	DEFINE_ACTION_FUNCTION lk_neera_set_interval INT_VAR seconds = 5400 BEGIN
+		COPY_EXISTING ~gtimes.ids~ ~override~
+			REPLACE_TEXTUALLY ~5400 LK#NEERA_TIMER~ ~%seconds% LK#NEERA_TIMER~
+		COPY_EXISTING ~%NEERA_BCS%.bcs~ ~override~
+			REPLACE_TEXTUALLY ~5400 0 0 0 0"GLOBALLK#NeeraTalksTimer"~ ~%seconds% 0 0 0 0"GLOBALLK#NeeraTalksTimer"~
+		BUT_ONLY
+	END
 END
 
 AUTO_TRA ~neera/lang/%s~
@@ -39,6 +47,7 @@ BEGIN @2                                // ~Neera Expansion~
 DESIGNATED 0 LABEL ~neera_expansion~
 GROUP @1                                // ~Neera Expansion content~
 REQUIRE_PREDICATE GAME_IS ~bgee eet~ @3 // ~You must have Baldur's Gate: Enhanced Edition installed.~
+ACTION_IF ((FILE_EXISTS ~dlc/sod-dlc.zip~) OR (FILE_EXISTS ~sod-dlc.zip~)) THEN BEGIN FAIL @14 END // ~Unmerged Siege of Dragonspear detected. You must install DLC Merger before other mods can be installed on this game.~
 
 // Appending gtimes.ids to include the timer
 APPEND ~gtimes.ids~ ~5400 LK#NEERA_TIMER~ UNLESS ~LK#NEERA_TIMER~
@@ -60,8 +69,7 @@ REQUIRE_COMPONENT ~neera.tp2~ ~0~ @10   // ~You need the Neera Expansion install
 SUBCOMPONENT @4                         // ~How much time would you like between talks (approximately)?~
 GROUP @1                                // ~Neera Expansion content~
 
-COPY_EXISTING ~gtimes.ids~ ~override~
-	REPLACE_TEXTUALLY ~5400 LK#NEERA_TIMER~ ~900 LK#NEERA_TIMER~
+LAF lk_neera_set_interval INT_VAR seconds = 900 END
 
 BEGIN @6                                // ~30 minutes~
 DESIGNATED 2 LABEL ~neera_expansion_talks_1800~
@@ -69,8 +77,7 @@ REQUIRE_COMPONENT ~neera.tp2~ ~0~ @10   // ~You need the Neera Expansion install
 SUBCOMPONENT @4                         // ~How much time would you like between talks (approximately)?~
 GROUP @1                                // ~Neera Expansion content~
 
-COPY_EXISTING ~gtimes.ids~ ~override~
-	REPLACE_TEXTUALLY ~5400 LK#NEERA_TIMER~ ~1800 LK#NEERA_TIMER~
+LAF lk_neera_set_interval INT_VAR seconds = 1800 END
 
 BEGIN @7                                // ~1 hour~
 DESIGNATED 3 LABEL ~neera_expansion_talks_3600~
@@ -78,8 +85,7 @@ REQUIRE_COMPONENT ~neera.tp2~ ~0~ @10   // ~You need the Neera Expansion install
 SUBCOMPONENT @4                         // ~How much time would you like between talks (approximately)?~
 GROUP @1                                // ~Neera Expansion content~
 
-COPY_EXISTING ~gtimes.ids~ ~override~
-	REPLACE_TEXTUALLY ~5400 LK#NEERA_TIMER~ ~3600 LK#NEERA_TIMER~
+LAF lk_neera_set_interval INT_VAR seconds = 3600 END
   
 BEGIN @8                                // ~1.5 hours (default)~
 DESIGNATED 4 LABEL ~neera_expansion_talks_5400~
@@ -93,8 +99,7 @@ REQUIRE_COMPONENT ~neera.tp2~ ~0~ @10   // ~You need the Neera Expansion install
 SUBCOMPONENT @4                         // ~How much time would you like between talks (approximately)?~
 GROUP @1                                // ~Neera Expansion content~
 
-COPY_EXISTING ~gtimes.ids~ ~override~
-	REPLACE_TEXTUALLY ~5400 LK#NEERA_TIMER~ ~7200 LK#NEERA_TIMER~
+LAF lk_neera_set_interval INT_VAR seconds = 7200 END
   
 
 /* ========================= *
