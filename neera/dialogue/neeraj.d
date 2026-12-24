@@ -8,7 +8,7 @@ IF ~Global("LK#NeeraTalks","GLOBAL",2)~ n1
   ++ @2 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1)~ + n1.1
   ++ @3 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1)~ + n1.2
   ++ @4 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1)~ + n1.3
-  ++ @5 + n1.4
+  ++ @5 DO ~RealSetGlobalTimer("LK#NeeraTalksTimer","GLOBAL",LK#NEERA_TIMER)~ + n1.4
 END
 
 IF ~~ n1.1
@@ -1511,10 +1511,10 @@ END
  // 12.
 IF ~Global("LK#NeeraTalks","GLOBAL",24)~ n12
   SAY @564
-  ++ @565 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1)~ + n12.4
-  ++ @566 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1)~ + n12.1
-  ++ @567 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1)~ + n12.2
-  ++ @568 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1)~ + n12.3
+  ++ @565 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1) RealSetGlobalTimer("LK#NeeraTalksTimer","GLOBAL",LK#NEERA_TIMER)~ + n12.4
+  ++ @566 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1) RealSetGlobalTimer("LK#NeeraTalksTimer","GLOBAL",LK#NEERA_TIMER)~ + n12.1
+  ++ @567 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1) RealSetGlobalTimer("LK#NeeraTalksTimer","GLOBAL",LK#NEERA_TIMER)~ + n12.2
+  ++ @568 DO ~IncrementGlobal("LK#NeeraTalks","GLOBAL",1) RealSetGlobalTimer("LK#NeeraTalksTimer","GLOBAL",LK#NEERA_TIMER)~ + n12.3
 END
 
 IF ~~ n12.1
